@@ -2,7 +2,7 @@
 
 [![Backend](https://img.shields.io/badge/backend-live-success)](https://chemlab-vozz.onrender.com/api/health)
 [![Frontend](https://img.shields.io/badge/frontend-live-success)](https://chemlab-theta.vercel.app)
-[![Release](https://img.shields.io/badge/release-v1.1.1-blue)](https://github.com/criverap-duoc/ChemLab/releases)
+[![Release](https://img.shields.io/badge/release-v1.5.0-blue)](https://github.com/criverap-duoc/ChemLab/releases)
 [![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
 [![EF Core](https://img.shields.io/badge/EF_Core-8.0-512BD4)](https://learn.microsoft.com/ef/core/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql)](https://www.postgresql.org/)
@@ -49,7 +49,7 @@
 
 ---
 
-## 📌 Estado del proyecto: v1.1.1
+## 📌 Estado del proyecto: v1.5.0
 
 **Release actual.** Backend .NET 8 + EF Core + PostgreSQL (prod) / SQLite (dev) y frontend React + TypeScript + MUI, desplegados en Render + Vercel + Supabase. Seed demo incluido.
 
@@ -70,7 +70,9 @@
 | Gestión de usuarios | ✅ | `/api/users` con policy `AdminOnly` |
 | Seed demo | ✅ | 8 reactivos, 4 equipos, 2 experimentos, 2 solicitudes, 2 usuarios |
 | Despliegue productivo | ✅ | Render (backend) + Vercel (frontend) + Supabase (PostgreSQL) |
-| Cobertura de pruebas | ⏳ | Proyectos creados; cobertura aún no medida |
+| Pruebas de backend | ✅ | 20 tests (2 unitarios y 18 de integración); cobertura de líneas aún no medida |
+| Readiness probe | ✅ | `/api/health/ready` responde 503 si la base de datos no responde |
+| Smoke tests de la API pública | ✅ | 5 tests de Playwright cada 3 días en CI (health, 401 sin key, 200 con key, filtros `expiringInDays` y `hazardLevel`) |
 
 ---
 
@@ -131,7 +133,7 @@ Clean Architecture con dependencias hacia el dominio:
 | --- | --- |
 | `ChemLab.Domain` | Entidades (`Reagent`, `Equipment`, `Experiment`, `Request`, `Notification`, `AuditLog`, `User`) y enums |
 | `ChemLab.Application` | DTOs y registro de MediatR/AutoMapper |
-| `ChemLab.Infrastructure` | `ApplicationDbContext`, migraciones EF Core, DI de EF/Redis/SQLite/Npgsql |
+| `ChemLab.Infrastructure` | `ApplicationDbContext`, migraciones EF Core, DI de EF Core (SQLite en desarrollo, Npgsql/PostgreSQL en producción) |
 | `ChemLab.API` | Minimal APIs, `AuditMiddleware`, SignalR, servicios de notificación |
 | `frontend` | React + TypeScript (componentes, servicios, tipos, hooks) |
 
@@ -249,7 +251,8 @@ La aplicación queda en `http://localhost:3000`. El proyecto usa **solo pnpm**: 
 | `DELETE` | `/api/users/{id}` | **ADMIN** | Baja lógica |
 | `POST` | `/api/setup/init-roles` | — | Crea los 4 roles |
 | `POST` | `/api/setup/seed-demo` | **ADMIN** | Puebla con datos demo |
-| `GET` | `/api/health` | — | Health check |
+| `GET` | `/api/health` | — | Liveness |
+| `GET` | `/api/health/ready` | — | Readiness: 503 si la base de datos no responde |
 | `WS` | `/hubs/notifications` | Cookie | Hub SignalR |
 
 ### API pública de solo lectura
@@ -354,7 +357,7 @@ Suite de [Playwright](https://playwright.dev/) que verifica que la integración 
     pnpm exec tsc --noEmit
     pnpm run build
 
-Cierre v1.1.1: `dotnet build` → **0 advertencias, 0 errores**; `tsc --noEmit` → **0 errores**; `pnpm run build` → **Compiled successfully**; `dotnet ef migrations list` → **6/6 migraciones aplicadas**.
+Cierre v1.5.0: `dotnet build` → **0 advertencias, 0 errores**; `tsc --noEmit` → **0 errores**; `pnpm run build` → **Compiled successfully**; `dotnet ef migrations list` → **6/6 migraciones aplicadas**.
 
 ---
 
@@ -369,11 +372,11 @@ Cierre v1.1.1: `dotnet build` → **0 advertencias, 0 errores**; `tsc --noEmit` 
 
 ## 🔮 Roadmap
 
-- CI/CD con GitHub Actions (build + tests + tag automático).
-- Cobertura de pruebas en `ChemLab.Application.UnitTests` y `ChemLab.API.IntegrationTests`.
+- Tag y release automáticos (el CI de build y tests ya existe).
+- Medir cobertura de líneas y ampliar los 20 tests actuales.
 - Auditoría de `/api/users` y persistencia de `LastLogin`.
 - Predicción de stock con ML.NET.
-
+- Redis como caché y backplane de SignalR (evaluado, aún no implementado).
 ---
 
 ## 🤝 Contribuciones

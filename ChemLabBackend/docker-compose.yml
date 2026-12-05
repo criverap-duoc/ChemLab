@@ -16,16 +16,17 @@ services:
     networks:
       - chemlab-network
 
-  redis:
-    image: redis:7-alpine
-    container_name: chemlab-redis
-    ports:
-      - "6379:6379"
-    volumes:
-      - redis-data:/data
-    networks:
-      - chemlab-network
-    command: redis-server --appendonly yes
+## Sin uso de redis actualmente, pero se deja comentado por si se requiere en el futuro.
+##  redis:
+##    image: redis:7-alpine
+##    container_name: chemlab-redis
+##    ports:
+##      - "6379:6379"
+##    volumes:
+##      - redis-data:/data
+##    networks:
+##      - chemlab-network
+##    command: redis-server --appendonly yes
 
   mongodb:
     image: mongo:7-jammy
@@ -42,7 +43,7 @@ services:
 
 volumes:
   sqlserver-data:
-  redis-data:
+  ##redis-data:
   mongodb-data:
 
 networks:

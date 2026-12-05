@@ -17,6 +17,6 @@ services:
       # sync: false -> Render lo pide en el dashboard (secreto, no en el repo)
       - key: ConnectionStrings__DefaultConnection
         sync: false
-      # Placeholder: sustituir por el dominio real de Vercel antes del deploy.
+
       - key: AllowedOrigins__0
-        value: https://chemlab.vercel.app
+        value: https://chemlab-theta.vercel.app

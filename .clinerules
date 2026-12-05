@@ -18,7 +18,7 @@ Backend:
 - `src/ChemLab.Application/DTOs/*.cs` → DTOs
 - `src/ChemLab.Application/DependencyInjection.cs` → registro de MediatR/AutoMapper
 - `src/ChemLab.Infrastructure/Data/ApplicationDbContext.cs` → DbSets + OnModelCreating
-- `src/ChemLab.Infrastructure/DependencyInjection.cs` → EF, Redis, SQLite
+- `src/ChemLab.Infrastructure/DependencyInjection.cs` → EF, Redis(futuro), SQLite
 - `src/ChemLab.Infrastructure/Migrations/*.cs` → migraciones EF
 - `src/ChemLab.API/Program.cs` → composición raíz (no tocar sin ver el archivo completo)
 - `src/ChemLab.API/Endpoints/*Endpoints.cs` → Minimal APIs por recurso
